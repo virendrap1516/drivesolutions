@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Drive Solutions – Your Complete Car Purchase Solution</title>
-<link rel="icon" type="image/png" href="{{ asset('images/48x48 icon.png') }}">
+<link rel="icon" type="image/png" href="{{ asset('images/48x48%20icon.png') }}">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
@@ -181,8 +181,8 @@ footer{background:#0F172A;padding:3rem 1.5rem 1.75rem}
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo">
-      <img src="{{ asset('images/180x180 icon.png') }}" alt="Drive Solutions" style="width: 34px; height: 34px; border-radius: 9px;">
-      Drive Solutions
+      <img src="{{ asset('images/180x180%20icon.png') }}" alt="Drive Solutions" style="width: 34px; height: 34px; border-radius: 9px;">
+           Drive Solutions
     </a>
     <!-- Center nav links -->
     <div class="nav-links">
@@ -191,9 +191,9 @@ footer{background:#0F172A;padding:3rem 1.5rem 1.75rem}
 
     <!-- Right actions -->
    <div class="nav-actions">
-      <button class="btn-login" onclick="window.location.href='/login'">Login</button>
-      <button class="btn-register" onclick="window.location.href='/register'">Register</button>
-    </div>
+   <button class="btn-login" onclick="window.location.href='{{ route('login') }}'">Login</button>
+   <button class="btn-register" onclick="window.location.href='{{ route('register') }}'">Register</button>
+   </div>
 
     <!-- Mobile toggle -->
    <button class="nav-toggle" onclick="window.location.href='/register'">
@@ -419,7 +419,7 @@ function goToSearching(){
   });
   
   
-  window.location.href = '/searching?' + p.toString();
+  window.location.href = "{{ route('searching') }}?" + p.toString();
 }
 function onPincodeInput(){
   const v=document.getElementById('modalPincode').value.trim();
@@ -439,9 +439,19 @@ function detectGPS(){
       }).catch(()=>{});
   },()=>{alert('Access denied. Please enter pincode manually.')});
 }
-function openGoogleMaps(){window.open('https://maps.google.com','_blank');alert('Find your location on Google Maps, copy the pincode, and paste it here.')}
-function showLocDetected(t){document.getElementById('locDetected').classList.add('show');document.getElementById('locDetectedText').textContent=t}
-function confirmLocation(){closeLocModal();goToSearching()}
+function openGoogleMaps(){ 
+    window.open('https://www.google.com/maps', '_blank'); 
+    alert('Find your location on Google Maps, copy the pincode, and paste it here.');
+}
+function showLocDetected(t){
+    document.getElementById('locDetected').classList.add('show');
+    document.getElementById('locDetectedText').textContent = t;
+}
+
+function confirmLocation(){
+    closeLocModal();
+    goToSearching();
+}
 
 // close on overlay click
 document.getElementById('locModal').addEventListener('click',function(e){if(e.target===this)closeLocModal()});

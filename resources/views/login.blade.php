@@ -115,18 +115,18 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
   <p class="subtitle">Login to manage your test drives</p>
 
   <!-- Error Message -->
- @if ($errors->any())
-    <div class="error-msg show">
+ <div class="error-msg @if($errors->any()) show @endif" id="errorMsg" style="@if($errors->any()) display:block @else display:none @endif">
+    @if ($errors->any())
         {{ $errors->first() }}
-    </div>
-@endif
+    @endif
+</div>
   
   <!-- Success Message -->
-  @if (session('status'))
-    <div class="success-msg show">
+ <div class="success-msg @if(session('status')) show @endif" id="successMsg" style="@if(session('status')) display:block @else display:none @endif">
+    @if (session('status'))
         {{ session('status') }}
-    </div>
-@endif
+    @endif
+</div>
 
   <!-- Login Method Tabs -->
   <div class="login-tabs">
@@ -415,18 +415,20 @@ function forgotPassword() {
 
 // Show error message
 function showError(message) {
-  const errorMsg = document.getElementById('errorMsg');
-  errorMsg.textContent = message;
-  errorMsg.classList.add('show');
-  setTimeout(() => errorMsg.classList.remove('show'), 3000);
+    const errorMsg = document.getElementById('errorMsg'); // ID नीट तपासा
+    errorMsg.textContent = message;
+    errorMsg.classList.add('show');
+   
+    setTimeout(() => errorMsg.classList.remove('show'), 3000);
 }
 
 // Show success message
 function showSuccess(message) {
-  const successMsg = document.getElementById('successMsg');
-  successMsg.textContent = message;
-  successMsg.classList.add('show');
-  setTimeout(() => successMsg.classList.remove('show'), 3000);
+    const successMsg = document.getElementById('successMsg'); // ID नीट तपासा
+    successMsg.textContent = message;
+    successMsg.classList.add('show');
+    
+    setTimeout(() => successMsg.classList.remove('show'), 3000);
 }
 
 // Hide all messages
