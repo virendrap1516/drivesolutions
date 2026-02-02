@@ -92,7 +92,7 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
 
 <div class="register-card">
   <!-- Logo -->
-  <a href="index.html" class="logo">
+  <a href="{{ url('/') }}" class="logo">
     <div class="logo-icon">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/>
@@ -101,7 +101,13 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
     </div>
     <span>Drive Solutions</span>
   </a>
+<div class="error-msg" id="errorMsg" style="display:none; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); border-radius:10px; padding:.7rem .9rem; margin-bottom:1rem; font-size:.8rem; color:#DC2626;"></div>
 
+@if ($errors->any())
+    <div class="error-msg show" style="display:block; background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.2); border-radius:10px; padding:.7rem .9rem; margin-bottom:1rem; font-size:.8rem; color:#DC2626;">
+        {{ $errors->first() }}
+    </div>
+@endif
   <h1>Create Your Account</h1>
   <p class="subtitle">Start your journey to find the perfect car</p>
 
@@ -131,7 +137,7 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
   </div>
 
   <!-- Registration Form -->
-  <form id="registerForm" method="POST" action="{{ route('register') }}">
+  <form id="registerForm" method="POST" action="{{ route('register') }}" onsubmit="handleRegister(event)">
     @csrf
     <div class="form-group">
       <label>Full Name *</label>
@@ -210,7 +216,7 @@ function handleRegister(e) {
   if (!phoneVerified) {
     // Send OTP
     if (phone.length !== 10) {
-      alert('Please enter a valid 10-digit phone number');
+      showError('Please enter a valid 10-digit phone number');
       return;
     }
     
@@ -333,6 +339,17 @@ function createAccount(fullName, phone) {
   setTimeout(() => {
    window.location.href = "{{ route('dashboard') }}";
   }, 2000);
+}
+// Show error message function
+function showError(message) {
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = message;
+    errorMsg.style.display = 'block';
+    
+   
+    setTimeout(() => {
+        errorMsg.style.display = 'none';
+    }, 3000);
 }
 </script>
 </body>
