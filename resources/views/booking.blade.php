@@ -150,7 +150,7 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);min
 <!-- TOP NAV -->
 <div class="topnav">
   <button class="back-btn" onclick="history.back()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button>
-  <a href="index.html" class="logo-sm"><div class="lb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
+  <a href="/" class="logo-sm"><div class="lb"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
 </div>
 
 <!-- STEPPER -->
@@ -276,8 +276,9 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);min
         </p>
 
         <!-- Test link to confirmation page -->
-        <a href="confirmation.html" class="test-link">→ Preview Confirmation Page (test)</a>
-      </div>
+        <!-- <a href="confirmation.html" class="test-link">→ Preview Confirmation Page (test)</a> -->
+         <a href="{{ route('confirmation') }}" class="test-link"> → Preview Confirmation Page (test)</a>
+        </div>
     </div>
   </div>
 </div>

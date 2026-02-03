@@ -93,7 +93,7 @@ textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(5
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-left">
-    <a href="index.html" class="logo">
+    <a href="/" class="logo">
       <div class="logo-icon">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/>

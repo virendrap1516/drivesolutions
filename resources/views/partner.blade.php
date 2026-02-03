@@ -103,8 +103,8 @@ footer{background:#0F172A;padding:3rem 1.5rem 1.75rem}
 <!-- NAV -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="logo"><div class="lb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
-    <a href="index.html" class="nav-back"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to Home</a>
+    <a href="/" class="logo"><div class="lb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
+    <a href="/" class="nav-back"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back to Home</a>
   </div>
 </nav>
 
@@ -232,7 +232,7 @@ footer{background:#0F172A;padding:3rem 1.5rem 1.75rem}
       <div class="footer-col">
         <h5>Product</h5>
         <ul>
-          <li><a href="index.html#how">How It Works</a></li>
+          <li><a href="/#how">How It Works</a></li>
           <li><a href="#">AI Matching</a></li>
           <li><a href="#">Test Drive Booking</a></li>
           <li><a href="#">Vehicle Compare</a></li>
@@ -241,7 +241,7 @@ footer{background:#0F172A;padding:3rem 1.5rem 1.75rem}
       <div class="footer-col">
         <h5>Partners</h5>
         <ul>
-          <li><a href="partner.html">Dealer Program</a></li>
+          <li><a href="/partner">Dealer Program</a></li>
           <li><a href="#">OEM Integration</a></li>
           <li><a href="#">Lead Pricing</a></li>
           <li><a href="#">Partner Dashboard</a></li>

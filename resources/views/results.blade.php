@@ -103,7 +103,7 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);min
   <div class="topnav-left">
     <button class="back-btn" onclick="history.back()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button>
   </div>
-  <a href="index.html" class="logo-sm"><div class="logo-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
+  <a href="/" class="logo-sm"><div class="logo-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/><path d="M12 8v8M8 12h8"/></svg></div>Drive Solutions</a>
 </div>
 
 <!-- HEADER -->
@@ -253,7 +253,7 @@ function goToBooking(id){
     lat: loc.lat||'', lng: loc.lng||'',
     city: loc.city||'', pincode: loc.pincode||''
   });
-  window.location.href = 'booking.html?' + p.toString();
+  window.location.href = '/booking?' + p.toString();
 }
 
 // ─── LOCATION MODAL ─────────────────────────

@@ -116,7 +116,7 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-left">
-    <a href="index.html" class="logo">
+    <a href="/" class="logo">
       <div class="logo-icon">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/>
@@ -127,7 +127,7 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
     </a>
   </div>
   
-  <a href="dashboard.html" class="back-btn">
+  <a href="/dashboard" class="back-btn">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
     </svg>
@@ -347,7 +347,7 @@ const bookingId = params.get('id') || 'DT-20260125-3912';
 window.onload = function() {
   const user = JSON.parse(localStorage.getItem('user') || '{}');
   if (!user.loggedIn) {
-    window.location.href = 'login.html';
+    window.location.href = '/login';
     return;
   }
   
@@ -477,13 +477,13 @@ function submitComplaint() {
 // Cancel
 function cancelReport() {
   if (confirm('Cancel complaint submission? Your progress will be lost.')) {
-    window.location.href = 'dashboard.html';
+    window.location.href = '/dashboard';
   }
 }
 
 // Go to dashboard
 function goToDashboard() {
-  window.location.href = 'dashboard.html';
+  window.location.href = '/dashboard';
 }
 </script>
 </body>

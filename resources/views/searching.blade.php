@@ -154,7 +154,7 @@ setTimeout(() => {
   const out = new URLSearchParams();
   out.set('q', q);
   ['lat','lng','city','pincode'].forEach(k => { if(P.get(k)) out.set(k, P.get(k)); });
-  window.location.href = 'results.html?' + out.toString();
+  window.location.href = '/results?' + out.toString();
 }, TOTAL + 600);
 </script>
 </body>

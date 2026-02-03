@@ -111,7 +111,8 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-left">
-    <a href="index.html" class="logo">
+    <!-- <a href="index.html" class="logo"> -->
+      <a href="/" class="logo">
       <div class="logo-icon">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2L2 7v10c0 5.55 4.45 10 10 10s10-4.45 10-10V7L12 2z" fill="#fff" fill-opacity="0.15"/>
@@ -120,8 +121,10 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
       </div>
       <span>Drive Solutions</span>
     </a>
-    <a href="index.html" class="nav-link">Search Vehicles</a>
-    <a href="dashboard.html" class="nav-link active">My Bookings</a>
+    <!-- <a href="index.html" class="nav-link">Search Vehicles</a>
+    <a href="dashboard.html" class="nav-link active">My Bookings</a> -->
+    <a href="/" class="nav-link">Search Vehicles</a>
+    <a href="/dashboard" class="nav-link active">My Bookings</a>
   </div>
   
   <div class="topbar-right">
@@ -584,7 +587,9 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
       <div class="icon">⭐</div>
       <h3>No Saved Vehicles</h3>
       <p>Save vehicles while browsing to quickly access them later</p>
-      <button class="btn btn-primary" onclick="window.location.href='index.html'">
+      <!-- <button class="btn btn-primary" onclick="window.location.href='index.html'"> -->
+            <button class="btn btn-primary" onclick="window.location.href='/'">
+
         🔍 Search Vehicles
       </button>
     </div>
@@ -646,12 +651,18 @@ function showAllBookings() {
 }
 
 // Actions
+// function viewDetails(bookingId) {
+//   window.location.href = 'confirmation.html?id=' + bookingId;
+// }
+
 function viewDetails(bookingId) {
-  window.location.href = 'confirmation.html?id=' + bookingId;
+  window.location.href = '/confirmation?id=' + bookingId;
 }
 
+
 function reschedule(bookingId) {
-  window.location.href = 'reschedule.html?id=' + bookingId;
+  // window.location.href = 'reschedule.html?id=' + bookingId;
+  window.location.href = '/reschedule?id=' + bookingId;
 }
 
 function cancelBooking(bookingId) {
@@ -663,7 +674,8 @@ function cancelBooking(bookingId) {
 
 function bookAgain(vehicle) {
   if (confirm('Book another test drive for ' + vehicle + '?')) {
-    window.location.href = 'index.html?q=' + encodeURIComponent(vehicle);
+    // window.location.href = 'index.html?q=' + encodeURIComponent(vehicle);
+    window.location.href = '/?q=' + encodeURIComponent(vehicle);
   }
 }
 
@@ -673,23 +685,28 @@ function downloadInvoice(bookingId) {
 }
 
 function viewProfile() {
-  window.location.href = 'profile.html';
+  // window.location.href = 'profile.html';
+  window.location.href = '/profile';
 }
 
 function viewSettings() {
-  window.location.href = 'settings.html';
+  // window.location.href = 'settings.html';
+  window.location.href = '/settings';
 }
 
 function logout() {
   if (confirm('Are you sure you want to logout?')) {
     localStorage.removeItem('user');
-    window.location.href = 'login.html';
+    // window.location.href = 'login.html';
+    window.location.href = '/login';
+
   }
 }
 
 // Report Issue / Complaint - Redirect to complaint page
 function reportIssue(bookingId) {
-  window.location.href = 'complaint.html?id=' + bookingId;
+  // window.location.href = 'complaint.html?id=' + bookingId;
+  window.location.href = '/complaint?id=' + bookingId;
 }
 </script>
 </body>
