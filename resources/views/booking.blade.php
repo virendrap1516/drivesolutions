@@ -361,8 +361,15 @@ function goNext(){
 function goBack(){
   if(step>1){ showPanel(step,false); step--; showPanel(step,true); renderStepper(); }
 }
+// function onEnter(n){
+//   if(n===4) fillSummary();
+// }
+
 function onEnter(n){
-  if(n===4) fillSummary();
+  if(n === 4){
+    fillSummary();
+    saveBookingToDB(); 
+  }
 }
 
 // ─── VALIDATION ─────────────────────────────
@@ -507,6 +514,48 @@ function fillSummary(){
   document.getElementById('sumPhone').textContent = state.phone ? '+91 '+state.phone : '—';
   document.getElementById('callPhone').textContent = state.phone || 'XXXXXXXXXX';
 }
+
+function saveBookingToDB() {
+  fetch("{{ route('testdrive.store') }}", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRF-TOKEN": "{{ csrf_token() }}"
+    },
+    body: JSON.stringify({
+      vehicle_name: state.vehicle,
+      vehicle_id: state.vehicleId,
+      price: state.price,
+
+      customer_name: state.name,
+      customer_email: state.email,
+      customer_phone: state.phone,
+
+      city: state.city,
+      pincode: state.pincode,
+      latitude: state.lat,
+      longitude: state.lng,
+
+      dealer_name: state.dealer.name,
+      dealer_area: state.dealer.area,
+      dealer_address: "",
+
+      booking_date: state.date,
+      booking_time: state.time,
+
+      requirements: state.requirements
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      window.location.href = "{{ route('confirmation') }}?booking_id=" + data.booking_id;
+    } else {
+      alert("Something went wrong!");
+    }
+  });
+}
+
 </script>
 </body>
 </html>

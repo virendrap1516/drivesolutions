@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TestDriveBookingController;
 
 Route::get('/', function () {
     return view('index');
@@ -27,3 +28,9 @@ Route::view('/reschedule', 'reschedule')->name('reschedule');
 // 6. Support & Business
 Route::view('/partner', 'partner')->name('partner');
 Route::view('/complaint', 'complaint')->name('complaint');
+
+Route::post('/test-drive-book', [TestDriveBookingController::class, 'store'])
+    ->name('testdrive.store');
+
+Route::get('/confirmation', [TestDriveBookingController::class, 'confirmation'])
+    ->name('confirmation');
