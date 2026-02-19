@@ -96,7 +96,7 @@ body{font-family:'Inter',sans-serif;background:#F8FAFC;color:var(--gray-900);mar
     </a>
   </div>
   
-  <a href="dashboard.html" class="back-btn">
+  <a href="/dashboard" class="back-btn">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
     </svg>

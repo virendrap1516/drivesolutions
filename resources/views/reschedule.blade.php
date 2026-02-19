@@ -104,7 +104,7 @@ textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(5
     </a>
   </div>
   
-  <a href="dashboard.html" class="back-btn">
+  <a href="/dashboard" class="back-btn">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
       <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
     </svg>
@@ -307,13 +307,13 @@ function confirmReschedule() {
 // Cancel reschedule
 function cancelReschedule() {
   if (confirm('Cancel rescheduling? Your current booking will remain unchanged.')) {
-    window.location.href = 'dashboard.html';
+    window.location.href = '/dashboard';
   }
 }
 
 // Go to dashboard
 function goToDashboard() {
-  window.location.href = 'dashboard.html';
+  window.location.href = '/dashboard';
 }
 </script>
 </body>

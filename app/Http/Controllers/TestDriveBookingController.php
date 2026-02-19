@@ -44,4 +44,22 @@ class TestDriveBookingController extends Controller
     {
         return view('confirmation');
     }
+
+    // ✅ NEW: Cancel booking method
+    public function cancel(Request $request)
+    {
+        $booking = TestDriveBooking::find($request->booking_id);
+
+        if(!$booking) {
+            return redirect()->back()->with('error', 'Booking not found.');
+        }
+
+        if(in_array($booking->status, ['pending','awaiting-call'])) {
+            $booking->status = 'cancelled';
+            $booking->save();
+            return redirect()->back()->with('success', 'Booking cancelled successfully.');
+        }
+
+        return redirect()->back()->with('error', 'Cannot cancel this booking.');
+    }
 }

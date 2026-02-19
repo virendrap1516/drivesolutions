@@ -109,41 +109,34 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
       </svg>
     </div>
     <span>Drive Solutions</span>
-</a>
+  </a>
 
   <h1>Welcome Back</h1>
   <p class="subtitle">Login to manage your test drives</p>
 
-  <!-- Error Message -->
- <div class="error-msg @if($errors->any()) show @endif" id="errorMsg" style="@if($errors->any()) display:block @else display:none @endif">
-    @if ($errors->any())
-        {{ $errors->first() }}
-    @endif
-</div>
-  
-  <!-- Success Message -->
- <div class="success-msg @if(session('status')) show @endif" id="successMsg" style="@if(session('status')) display:block @else display:none @endif">
-    @if (session('status'))
-        {{ session('status') }}
-    @endif
-</div>
+  <!-- Messages -->
+ <div class="error-msg" id="errorMsg"></div>
+ <div class="success-msg" id="successMsg"></div>
 
   <!-- Login Method Tabs -->
   <div class="login-tabs">
-    <button class="tab-btn active" onclick="switchTab('phone')">📱 Phone</button>
-    <button class="tab-btn" onclick="switchTab('email')">✉️ Email</button>
+    <button class="tab-btn active" onclick="switchTab('phone', event)">📱 Phone</button>
+    <button class="tab-btn" onclick="switchTab('email', event)">✉️ Email</button>
   </div>
 
   <!-- Google Sign In -->
-  <button class="google-btn" onclick="googleSignIn()">
+  <!-- <button class="google-btn" onclick="googleSignIn()"> -->
+    <a href="{{ route('google.login') }}" class="google-btn">
+
     <svg width="18" height="18" viewBox="0 0 24 24">
       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
       <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
       <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
     </svg>
-    Continue with Google
-  </button>
+    Continue with Google</a>
+
+  
 
   <div class="divider">or continue with</div>
 
@@ -192,33 +185,36 @@ h1{font-size:1.5rem;font-weight:800;text-align:center;color:var(--gray-900);marg
   <!-- EMAIL LOGIN PANEL -->
   <div class="auth-panel" id="emailPanel">
     <form id="emailLoginForm" method="POST" action="{{ route('login') }}">
-        
-        @csrf 
-
-        <div class="form-group">
-            <label>Email Address</label>
-          <input type="email" name="email" id="emailAddress" value="{{ old('email') }}" placeholder="rahul@email.com" required>
+      @csrf 
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" id="emailAddress" value="{{ old('email') }}" placeholder="rahul@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <div class="form-row">
+        <div class="checkbox-row">
+          <input type="checkbox" name="remember" id="remember">
+          <label for="remember">Remember me</label>
         </div>
-
-        <div class="form-group">
-            <label>Password</label>
-            <input type="password" name="password" id="password" placeholder="Enter your password" required>
-        </div>
-
-        <div class="form-row">
-            <div class="checkbox-row">
-                <input type="checkbox" name="remember" id="remember">
-                <label for="remember">Remember me</label>
-            </div>
-            <a href="#" class="forgot-link" onclick="forgotPassword(); return false;">Forgot password?</a>
-        </div>
-
-        <button type="submit" class="submit-btn">Login</button>
+        <a href="#" class="forgot-link" onclick="forgotPassword(); return false;">Forgot password?</a>
+      </div>
+      <button type="submit" class="submit-btn">Login</button>
     </form>
-</div>
+  </div>
 
-<div class="form-footer">
-  Don't have an account? <a href="{{ route('register') }}">Sign up</a>
+  <div class="form-footer">
+    Don't have an account? <a href="{{ route('register') }}">Sign up</a>
+  </div>
+
+  <!-- Hidden Laravel Phone Login Form -->
+  <form method="POST" action="{{ route('login.phone') }}" id="realLoginForm" style="display:none">
+
+      @csrf
+      <input type="hidden" name="phone" id="finalPhone">
+  </form>
 </div>
 
 <script>
@@ -226,21 +222,17 @@ let otpTimer;
 let countdown = 30;
 let sentPhoneNumber = '';
 
-// Switch between phone and email login
-function switchTab(method) {
-  // Update tab buttons
+function switchTab(method, e) {
   document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
+  e.target.classList.add('active');
   
-  // Update panels
   document.getElementById('phonePanel').classList.toggle('active', method === 'phone');
   document.getElementById('emailPanel').classList.toggle('active', method === 'email');
   
-  // Hide messages
   hideMessages();
 }
 
-// Google Sign In
+// Google Login Demo
 function googleSignIn() {
   localStorage.setItem('user', JSON.stringify({
     name: 'Demo User',
@@ -248,53 +240,35 @@ function googleSignIn() {
     phone: '+91 9876543210',
     loggedIn: true
   }));
-  
-  setTimeout(() => {
-   window.location.href = "{{ route('dashboard') }}";
-  }, 500);
+  setTimeout(() => { window.location.href = "{{ route('dashboard') }}"; }, 500);
 }
 
 // Send OTP
 function sendOTP(e) {
   e.preventDefault();
-  
   const countryCode = document.getElementById('countryCode').value;
   const phoneNumber = document.getElementById('phoneNumber').value;
   
-  if (phoneNumber.length !== 10) {
-    showError('Please enter a valid 10-digit phone number');
-    return;
-  }
+  if (phoneNumber.length !== 10) { showError('Please enter valid 10-digit number'); return; }
   
   sentPhoneNumber = countryCode + ' ' + phoneNumber;
-  
-  // Show OTP section
   document.getElementById('otpSection').classList.add('show');
   document.getElementById('otpSentNumber').textContent = sentPhoneNumber;
   document.getElementById('sendOtpBtn').textContent = 'Resend OTP';
-  
-  // Focus first OTP box
   document.getElementById('otp1').focus();
-  
-  // Start countdown
   startCountdown();
-  
-  // Show success message
-  showSuccess('OTP sent to ' + sentPhoneNumber + ' (Demo: Use 123456)');
-  
-  console.log('OTP sent to:', sentPhoneNumber);
+  showSuccess('OTP sent to ' + sentPhoneNumber + ' (Demo: 123456)');
 }
 
-// Start OTP countdown
+// OTP Countdown
 function startCountdown() {
   countdown = 30;
   document.getElementById('resendLink').classList.add('disabled');
-  
+  document.getElementById('otpTimer').style.display = 'block';
   clearInterval(otpTimer);
   otpTimer = setInterval(() => {
     countdown--;
     document.getElementById('countdown').textContent = countdown;
-    
     if (countdown <= 0) {
       clearInterval(otpTimer);
       document.getElementById('otpTimer').style.display = 'none';
@@ -306,136 +280,40 @@ function startCountdown() {
 // Resend OTP
 function resendOTP() {
   const phoneNumber = document.getElementById('phoneNumber').value;
-  if (phoneNumber) {
-    // Clear OTP boxes
-    for (let i = 1; i <= 6; i++) {
-      document.getElementById('otp' + i).value = '';
-    }
+  if(phoneNumber) {
+    for(let i=1;i<=6;i++){document.getElementById('otp'+i).value='';document.getElementById('otp'+i).classList.remove('filled');}
     document.getElementById('otp1').focus();
-    
     startCountdown();
-    document.getElementById('otpTimer').style.display = 'block';
     showSuccess('OTP resent successfully!');
-    console.log('OTP resent to:', sentPhoneNumber);
   }
 }
 
-// Move to next OTP box
-function moveToNext(current, nextId) {
-  if (current.value.length === 1) {
-    current.classList.add('filled');
-    if (nextId) {
-      document.getElementById(nextId).focus();
-    }
-  }
-}
-
-// Handle backspace in OTP boxes
-function handleBackspace(event, current, prevId) {
-  if (event.key === 'Backspace' && !current.value && prevId) {
-    document.getElementById(prevId).focus();
-  }
-}
+// OTP input navigation
+function moveToNext(current, nextId){if(current.value.length===1){current.classList.add('filled');if(nextId){document.getElementById(nextId).focus();}}}
+function handleBackspace(event,current,prevId){if(event.key==='Backspace'&&!current.value&&prevId){document.getElementById(prevId).focus();}}
 
 // Verify OTP
-function verifyOTP() {
-  const otp = 
-    document.getElementById('otp1').value +
-    document.getElementById('otp2').value +
-    document.getElementById('otp3').value +
-    document.getElementById('otp4').value +
-    document.getElementById('otp5').value +
-    document.getElementById('otp6').value;
+function verifyOTP(){
+  const otp = Array.from({length:6},(_,i)=>document.getElementById('otp'+(i+1)).value).join('');
+  if(otp.length!==6){showError('Please enter complete OTP'); return;}
   
-  if (otp.length !== 6) {
-    showError('Please enter complete OTP');
-    return;
-  }
-  
-  // Demo: Accept 123456 as valid OTP
-  if (otp === '123456') {
-    // Create session
-    const phoneNumber = document.getElementById('phoneNumber').value;
-    const countryCode = document.getElementById('countryCode').value;
-    
-    localStorage.setItem('user', JSON.stringify({
-      name: 'User',
-      email: '',
-      phone: countryCode + ' ' + phoneNumber,
-      loggedIn: true,
-      phoneVerified: true
-    }));
-    
-    showSuccess('Login successful! Redirecting...');
-    
-    setTimeout(() => {
-      window.location.href = "{{ route('dashboard') }}";
-    }, 1000);
+  if(otp==='123456'){
+    document.getElementById('finalPhone').value = document.getElementById('phoneNumber').value;
+    document.getElementById('realLoginForm').submit();
   } else {
-    showError('Invalid OTP. Please try again. (Demo: Use 123456)');
-    // Clear OTP boxes
-    for (let i = 1; i <= 6; i++) {
-      const box = document.getElementById('otp' + i);
-      box.value = '';
-      box.classList.remove('filled');
-    }
+    showError('Invalid OTP. Use 123456.');
+    for(let i=1;i<=6;i++){const box=document.getElementById('otp'+i);box.value='';box.classList.remove('filled');}
     document.getElementById('otp1').focus();
   }
 }
 
-// Email/Password Login
-function handleEmailLogin(e) {
-  e.preventDefault();
-  
-  const email = document.getElementById('emailAddress').value;
-  const password = document.getElementById('password').value;
-  
-  // Demo login - accept any email with password "demo123"
-  if (password === 'demo123') {
-    localStorage.setItem('user', JSON.stringify({
-      name: email.split('@')[0],
-      email: email,
-      phone: '',
-      loggedIn: true
-    }));
-    
-    window.location.href = "{{ route('dashboard') }}";
-  } else {
-    showError('Invalid email or password');
-  }
-}
+// Messages
+function showError(message){const e=document.getElementById('errorMsg'); e.textContent=message; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),3000);}
+function showSuccess(message){const s=document.getElementById('successMsg'); s.textContent=message; s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),3000);}
+function hideMessages(){document.getElementById('errorMsg').classList.remove('show');document.getElementById('successMsg').classList.remove('show');}
 
-// Forgot Password
-function forgotPassword() {
-  const email = prompt('Enter your email address to reset password:');
-  if (email) {
-    alert('Password reset link has been sent to ' + email);
-  }
-}
-
-// Show error message
-function showError(message) {
-    const errorMsg = document.getElementById('errorMsg'); // ID नीट तपासा
-    errorMsg.textContent = message;
-    errorMsg.classList.add('show');
-   
-    setTimeout(() => errorMsg.classList.remove('show'), 3000);
-}
-
-// Show success message
-function showSuccess(message) {
-    const successMsg = document.getElementById('successMsg'); // ID नीट तपासा
-    successMsg.textContent = message;
-    successMsg.classList.add('show');
-    
-    setTimeout(() => successMsg.classList.remove('show'), 3000);
-}
-
-// Hide all messages
-function hideMessages() {
-  document.getElementById('errorMsg').classList.remove('show');
-  document.getElementById('successMsg').classList.remove('show');
-}
+// Forgot password
+function forgotPassword(){const email=prompt('Enter email to reset password:');if(email){alert('Password reset link sent to '+email);}}
 </script>
 </body>
 </html>
