@@ -42,8 +42,8 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 
-// Route::get('/dashboard', [DashboardController::class, 'index'])
-//     ->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
 
 
 
@@ -103,5 +103,6 @@ Route::get('/auth/google', [GoogleController::class, 'redirectToGoogle'])
     ->name('google.login');
 
 Route::get('/auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
+
 
 
